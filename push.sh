@@ -13,7 +13,7 @@ sha256sum "$TMP/bundle.tar.gz" | awk '{print $1 "  plaintext"}' > "$V/vault.sha2
 sha256sum "$V/vault.age" | awk '{print $1 "  vault.age"}' >> "$V/vault.sha256"
 rm -rf "$TMP"
 cd "$V"
-git add -A
+git add README.md push.sh recipients.txt vault.age vault.sha256 .gitignore
 git commit -qm "vault update $(date -u +%Y-%m-%dT%H:%MZ)" || true
 TOK=$(cat /opt/data/workspace/.github_token)
 git push -q "https://x-access-token:${TOK}@github.com/seerking/ai-vault.git" main

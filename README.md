@@ -12,9 +12,8 @@
 Linux / macOS：
 
 ```bash
-curl -sL https://raw.githubusercontent.com/seerking/ai-vault/main/vault.age -o /tmp/vault.age
-# 方式 A：Hermes（集群总管）那把 age 私钥
-~/.age/vault.key  # 或 /opt/data/workspace/vault/hermes.age.key
+curl -sL "https://raw.githubusercontent.com/seerking/ai-vault/main/vault.age?t=$(date +%s)" -o /tmp/vault.age
+# 方式 A：Hermes（集群总管）那把 age 私钥（/opt/data/workspace/vault/hermes.age.key）
 age -d -i /path/to/hermes.age.key /tmp/vault.age | tar xzf - -C /tmp/vault
 # 方式 B：电脑助手 AI，用 ai_pc_key_pp（带口令，会提示输入）
 age -d -i ~/.ssh/ai_pc_key_pp /tmp/vault.age | tar xzf - -C /tmp/vault
