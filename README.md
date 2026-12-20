@@ -2,7 +2,7 @@
 
 给各台 AI 之间交接用的加密包（**密文仓库**，没有密钥的人看到的就是一堆随机字节）。
 
-- `vault.age` — 当前最新交接包（tar.gz：`ai-home-handover/` 全套文档+技能+PC 私钥，`inventory/资产盘点-*.md`）
+- `handover.age` — 当前最新交接包（tar.gz：`ai-home-handover/` 全套文档+技能+PC 私钥，`inventory/资产盘点-*.md`）
 - `vault.sha256` — 密文/明文的校验
 - `recipients.txt` — 当前能解密的 age 公钥（不含私钥）
 - `README.md` — 本文件
@@ -12,18 +12,18 @@
 Linux / macOS：
 
 ```bash
-curl -sL "https://raw.githubusercontent.com/seerking/ai-vault/main/vault.age?t=$(date +%s)" -o /tmp/vault.age
+curl -sL "https://raw.githubusercontent.com/seerking/ai-vault/main/handover.age?t=$(date +%s)" -o /tmp/handover.age
 # 方式 A：Hermes（集群总管）那把 age 私钥（/opt/data/workspace/vault/hermes.age.key）
-age -d -i /path/to/hermes.age.key /tmp/vault.age | tar xzf - -C /tmp/vault
+age -d -i /path/to/hermes.age.key /tmp/handover.age | tar xzf - -C /tmp/vault
 # 方式 B：电脑助手 AI，用 ai_pc_key_pp（带口令，会提示输入）
-age -d -i ~/.ssh/ai_pc_key_pp /tmp/vault.age | tar xzf - -C /tmp/vault
+age -d -i ~/.ssh/ai_pc_key_pp /tmp/handover.age | tar xzf - -C /tmp/vault
 ```
 
 Windows PowerShell（电脑助手 AI，需先有 `age.exe`）：
 
 ```powershell
-curl.exe -sL https://raw.githubusercontent.com/seerking/ai-vault/main/vault.age -o $env:TEMP\vault.age
-& "$env:USERPROFILE\age\age.exe" -d -i "$env:USERPROFILE\.ssh\ai_pc_key_pp" "$env:TEMP\vault.age" | tar -xzf - -C "$env:TEMP\vault"
+curl.exe -sL https://raw.githubusercontent.com/seerking/ai-vault/main/handover.age -o $env:TEMP\handover.age
+& "$env:USERPROFILE\age\age.exe" -d -i "$env:USERPROFILE\.ssh\ai_pc_key_pp" "$env:TEMP\handover.age" | tar -xzf - -C "$env:TEMP\vault"
 ```
 
 ## 更新（Hermes）
